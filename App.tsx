@@ -1,45 +1,89 @@
-/**
- * Sample React Native App
- * https://github.com/facebook/react-native
- *
- * @format
- */
-
-import { NewAppScreen } from '@react-native/new-app-screen';
-import { StatusBar, StyleSheet, useColorScheme, View } from 'react-native';
 import {
-  SafeAreaProvider,
-  useSafeAreaInsets,
-} from 'react-native-safe-area-context';
+  // Text,
+  View,
+  // Image,
+  StyleSheet,
+  // Button,
+  // Alert,
+  ScrollView,
+} from 'react-native';
 
-function App() {
-  const isDarkMode = useColorScheme() === 'dark';
+/* wrap k sath alignItems work ni krta, u have to use: alignContent */
+
+const App = () => {
+  const style = StyleSheet.create({
+    container: {
+      flex: 1,
+      // justifyContent: 'center',
+      // alignItems: 'center',
+      // width: '100%',
+      // height: '100%',
+      backgroundColor: 'black',
+      gap: 20,
+      padding: 10
+    },
+
+    text: {
+      color: 'white',
+      fontWeight: '600',
+      fontSize: 30,
+    },
+
+    image: {
+      height: 250,
+      width: 250,
+    },
+
+    box1: {
+      backgroundColor: 'orange',
+      // flex: 1,
+      height: 80,
+      width: 80,
+    },
+
+    box2: {
+      backgroundColor: 'skyblue',
+      // flex: 1,
+      height: 80,
+      width: 80,
+    },
+
+    box3: {
+      backgroundColor: 'green',
+      // flex: 1,
+      height: 80,
+      width: 80,
+    },
+  });
 
   return (
-    <SafeAreaProvider>
-      <StatusBar barStyle={isDarkMode ? 'light-content' : 'dark-content'} />
-      <AppContent />
-    </SafeAreaProvider>
+    <ScrollView
+      style={style.container}
+      // contentContainerStyle={{ gap: 20 }}
+      horizontal
+    >
+      {/* <Text style={style.text}>Day one!</Text>
+      <Image style={style.image} source={require('./assets/images/temp.jpg')} />
+      <Button
+        title="Press me"
+        color="#f194ff"
+        onPress={() => Alert.alert('Button has been pressed successfully')}
+      /> */}
+
+      <View style={style.box1} />
+      <View style={style.box2} />
+      <View style={style.box3} />
+      <View style={style.box1} />
+      <View style={style.box2} />
+      <View style={style.box3} />
+      <View style={style.box1} />
+      <View style={style.box2} />
+      <View style={style.box3} />
+      <View style={style.box1} />
+      <View style={style.box2} />
+      <View style={style.box3} />
+    </ScrollView>
   );
-}
-
-function AppContent() {
-  const safeAreaInsets = useSafeAreaInsets();
-
-  return (
-    <View style={styles.container}>
-      <NewAppScreen
-        templateFileName="App.tsx"
-        safeAreaInsets={safeAreaInsets}
-      />
-    </View>
-  );
-}
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-  },
-});
+};
 
 export default App;
